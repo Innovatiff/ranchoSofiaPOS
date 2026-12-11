@@ -1,0 +1,18 @@
+{
+  "id": "/caja/",
+  "name": "Rancho Sofía · Caja",
+  "short_name": "RS Caja",
+  "description": "Caja registradora para registrar ventas y cobrar a los clientes.",
+  "lang": "es",
+  "start_url": "/caja/",
+  "scope": "/caja/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1f1209",
+  "theme_color": "#2a180c",
+  "icons": [
+    { "src": "/compartido/img/caja-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/compartido/img/caja-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/compartido/img/caja-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

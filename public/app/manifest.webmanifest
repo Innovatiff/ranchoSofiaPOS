@@ -1,0 +1,24 @@
+{
+  "id": "/app/",
+  "name": "Rancho Sofía · Gerente",
+  "short_name": "RS Gerente",
+  "description": "App del gerente: registre productos, escanee códigos, ajuste existencias y revise las ventas de Rancho Sofía.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f1209",
+  "theme_color": "#2a180c",
+  "categories": ["business", "shopping"],
+  "icons": [
+    { "src": "/compartido/img/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/compartido/img/app-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/compartido/img/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Productos", "url": "/app/#/productos", "icons": [{ "src": "/compartido/img/app-192.png", "sizes": "192x192" }] },
+    { "name": "Ventas de hoy", "url": "/app/#/ventas", "icons": [{ "src": "/compartido/img/app-192.png", "sizes": "192x192" }] }
+  ]
+}

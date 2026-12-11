@@ -2,7 +2,7 @@
 // Estrategia: red primero para el código de la app (siempre la versión más reciente
 // cuando hay internet) y caché como respaldo para abrir sin conexión.
 // Los datos los sincroniza Firestore por su cuenta; aquí solo se guardan archivos.
-const CACHE = 'rancho-sofia-v1';
+const CACHE = 'rancho-sofia-v2';
 const BASE = [
   '/', '/backoffice/', '/caja/', '/app/',
   '/compartido/base.css', '/compartido/ui.js', '/compartido/datos.js', '/compartido/calculos.js', '/compartido/firebase.js',
@@ -10,6 +10,17 @@ const BASE = [
   '/compartido/recibo.js', '/compartido/escaner.js', '/compartido/graficas.js',
   '/compartido/fuentes/inter.woff2', '/compartido/fuentes/roboto-slab.woff2', '/compartido/img/emblema.svg',
   '/vendor/firebase/firebase-app.js', '/vendor/firebase/firebase-auth.js', '/vendor/firebase/firebase-firestore.js',
+  '/vendor/zxing.min.js',
+  // Backoffice
+  '/backoffice/backoffice.css', '/backoffice/main.js',
+  '/backoffice/vistas/comun.js', '/backoffice/vistas/panel.js', '/backoffice/vistas/envivo.js', '/backoffice/vistas/ventas.js',
+  '/backoffice/vistas/productos.js', '/backoffice/vistas/inventario.js', '/backoffice/vistas/cajas.js',
+  '/backoffice/vistas/reportes.js', '/backoffice/vistas/ajustes.js',
+  // Caja
+  '/caja/caja.css', '/caja/main.js', '/caja/estado-caja.js', '/caja/cobro.js', '/caja/menu.js',
+  // App del gerente
+  '/app/app.css', '/app/main.js', '/app/acciones.js',
+  '/app/vistas/inicio.js', '/app/vistas/productos.js', '/app/vistas/ventas.js', '/app/vistas/mas.js',
 ];
 
 self.addEventListener('install', (e) => {

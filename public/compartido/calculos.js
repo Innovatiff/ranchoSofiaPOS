@@ -342,7 +342,7 @@ export function resumirVentas(docs, { categorias = [] } = {}) {
       const m = acum(r.por_metodo, p.metodo, () => ({ metodo: p.metodo, nombre: METODOS[p.metodo] || p.metodo, total: 0, pagos: 0 }));
       m.total += p.monto || 0; m.pagos += 1;
     }
-    const e = acum(r.por_empleado, v.empleado_id || '—', () => ({ id: v.empleado_id, nombre: v.empleado_nombre || 'Sin nombre', total: 0, transacciones: 0 }));
+    const e = acum(r.por_empleado, v.empleado_nombre || '—', () => ({ id: v.empleado_id, nombre: v.empleado_nombre || 'Sin nombre', total: 0, transacciones: 0 }));
     e.total += v.total || 0; if (esVenta) e.transacciones += 1;
     const c = acum(r.por_caja, v.caja_id || '—', () => ({ id: v.caja_id, nombre: v.caja_nombre || 'Sin caja', total: 0, transacciones: 0 }));
     c.total += v.total || 0; if (esVenta) c.transacciones += 1;

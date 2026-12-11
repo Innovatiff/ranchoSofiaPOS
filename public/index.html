@@ -1,1 +1,77 @@
-<!doctype html><title>x</title>ok
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rancho Sofía · Punto de venta</title>
+  <meta name="description" content="Punto de venta de Rancho Sofía, tienda vaquera en Leamington, Ontario.">
+  <meta name="theme-color" content="#2a180c">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/compartido/img/favicon.png">
+  <link rel="stylesheet" href="/compartido/base.css">
+  <style>
+    html { background: #1a0e06; }
+    body { background: none; color: #f4e4c9; min-height: 100dvh; display: flex; }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(760px 460px at 88% 0%, rgba(196, 146, 58, .3), transparent 65%), radial-gradient(640px 520px at 0% 100%, rgba(148, 98, 58, .42), transparent 65%), var(--g-oscuro); }
+    .portal { position: relative; width: 100%; max-width: 1080px; margin: auto; padding: 48px 24px 40px; }
+    .portal header { text-align: center; margin-bottom: 40px; }
+    .portal header img { width: 92px; height: 92px; margin: 0 auto 18px; border-radius: 50%; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+    .portal h1 { font-size: clamp(2rem, 5vw, 3rem); color: #fff3dc; }
+    .portal h1 em { font-style: normal; background: var(--g-oro); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .portal header p { color: #cdb596; margin-top: 10px; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; font-weight: 600; }
+    .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .app { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 22px; text-decoration: none; color: inherit;
+      background: linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03)); border: 1px solid rgba(232, 199, 128, .22);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .25); transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .app:hover { transform: translateY(-4px); border-color: rgba(232, 199, 128, .6); background: linear-gradient(160deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .05)); }
+    .app img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+    .app h2 { color: #fff3dc; font-size: 1.35rem; }
+    .app .para { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--oro-claro); font-weight: 700; }
+    .app p { color: #d3bc9c; font-size: .93rem; flex: 1; }
+    .app .ir { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #3a2408; background: var(--g-oro); padding: 11px 16px; border-radius: 11px; align-self: flex-start; }
+    .ayuda-instalar { margin-top: 28px; padding: 18px 22px; border-radius: 16px; background: rgba(0, 0, 0, .22); border: 1px solid rgba(255, 255, 255, .08); color: #cdb596; font-size: .9rem; }
+    .ayuda-instalar strong { color: #f4e4c9; }
+    .portal footer { text-align: center; margin-top: 28px; color: #937a5d; font-size: .8rem; }
+    @media (max-width: 820px) { .apps { grid-template-columns: 1fr; } .portal { padding-top: 32px; } }
+  </style>
+</head>
+<body>
+  <main class="portal">
+    <header>
+      <img src="/compartido/img/emblema.svg" alt="">
+      <h1>Rancho <em>Sofía</em></h1>
+      <p>Tienda vaquera · Leamington, Ontario</p>
+    </header>
+    <div class="apps">
+      <a class="app" href="/backoffice/">
+        <img src="/compartido/img/backoffice-192.png" alt="">
+        <div><div class="para">Para el gerente · computadora</div><h2>Backoffice</h2></div>
+        <p>Productos, precios, costos e impuestos, inventario, transacciones, cajas, reportes, movimiento en vivo y ajustes.</p>
+        <span class="ir">Abrir Backoffice →</span>
+      </a>
+      <a class="app" href="/caja/">
+        <img src="/compartido/img/caja-192.png" alt="">
+        <div><div class="para">Para empleados · mostrador</div><h2>Caja</h2></div>
+        <p>Cobro rápido a clientes: búsqueda de productos, efectivo y tarjeta, recibos, devoluciones y corte de caja.</p>
+        <span class="ir">Abrir Caja →</span>
+      </a>
+      <a class="app" href="/app/">
+        <img src="/compartido/img/app-192.png" alt="">
+        <div><div class="para">Para el gerente · teléfono</div><h2>App del gerente</h2></div>
+        <p>Registre y modifique productos, escanee códigos de barras, ajuste existencias y revise las ventas desde su teléfono.</p>
+        <span class="ir">Abrir App →</span>
+      </a>
+    </div>
+    <div class="ayuda-instalar">
+      <strong>¿Cómo se instalan?</strong> Abra la aplicación en el dispositivo donde la va a usar y elija <strong>“Instalar”</strong> en el navegador
+      (Chrome o Edge: icono de instalar en la barra de direcciones o menú ⋮ → “Instalar aplicación”; iPhone y iPad: Safari → Compartir → “Agregar a inicio”).
+      Quedará con su propio icono, como cualquier otra aplicación.
+    </div>
+    <footer>Rancho Sofía POS</footer>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(function () {});
+  </script>
+</body>
+</html>
