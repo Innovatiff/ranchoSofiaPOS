@@ -1,0 +1,15 @@
+{
+  "name": "rancho-sofia-pos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Punto de venta de Rancho Sofía (Leamington, ON): Backoffice, Caja y App del gerente sobre Firebase.",
+  "scripts": {
+    "test": "node --test pruebas/*.test.mjs",
+    "emuladores": "firebase emulators:start --project demo-rancho-sofia",
+    "desplegar": "firebase deploy"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.39.0"
+  }
+}

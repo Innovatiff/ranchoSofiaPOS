@@ -1,0 +1,159 @@
+rules_version = '2';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Rancho Sofía POS — reglas de seguridad de Firestore
+//
+// Roles (documento usuarios/{uid}.rol):
+//   gerente → acceso total (Backoffice y App del gerente)
+//   caja    → cuenta de un dispositivo de caja: lee el catálogo, registra ventas,
+//             descuenta existencias y maneja sus turnos. No puede cambiar
+//             precios, productos, ajustes ni usuarios.
+//
+// Cualquier persona puede crear una cuenta en Firebase Auth, pero sin un
+// documento en /usuarios con activo == true no puede leer ni escribir nada.
+// ─────────────────────────────────────────────────────────────────────────────
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function conSesion() {
+      return request.auth != null;
+    }
+    function rutaPerfil() {
+      return /databases/$(database)/documents/usuarios/$(request.auth.uid);
+    }
+    function perfil() {
+      return get(rutaPerfil()).data;
+    }
+    function activo() {
+      return conSesion() && exists(rutaPerfil()) && perfil().activo == true;
+    }
+    function esGerente() {
+      return activo() && perfil().rol == 'gerente';
+    }
+    function rutaInstalacion() {
+      return /databases/$(database)/documents/config/instalacion;
+    }
+    function soloCambia(campos) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(campos);
+    }
+
+    // ── Instalación inicial: la primera cuenta se convierte en gerente ──────
+    match /config/instalacion {
+      allow read: if true; // solo indica si la tienda ya fue configurada
+      allow create: if conSesion()
+        && request.resource.data.propietario == request.auth.uid
+        && request.resource.data.keys().hasOnly(['propietario', 'fecha']);
+      allow update, delete: if false;
+    }
+
+    match /config/{documento} {
+      allow read: if activo();
+      allow write: if documento != 'instalacion' && (esGerente()
+        || (documento == 'tienda' && conSesion() && !exists(rutaInstalacion())
+            && getAfter(rutaInstalacion()).data.propietario == request.auth.uid));
+    }
+
+    match /usuarios/{uid} {
+      allow read: if conSesion() && (request.auth.uid == uid || esGerente());
+      // Alta del primer gerente (solo si la tienda aún no está instalada y en
+      // el mismo lote se crea config/instalacion a su nombre).
+      allow create: if conSesion() && request.auth.uid == uid
+        && !exists(rutaInstalacion())
+        && getAfter(rutaInstalacion()).data.propietario == uid
+        && request.resource.data.rol == 'gerente';
+      allow create, update: if esGerente()
+        && request.resource.data.rol in ['gerente', 'caja']
+        && request.resource.data.activo is bool
+        // un gerente no puede quitarse a sí mismo el acceso por accidente
+        && (request.auth.uid != uid
+            || (request.resource.data.rol == 'gerente' && request.resource.data.activo == true));
+      allow delete: if esGerente() && request.auth.uid != uid;
+    }
+
+    // ── Catálogo ────────────────────────────────────────────────────────────
+    match /empleados/{id} {
+      allow read: if activo();
+      allow write: if esGerente()
+        || (conSesion() && !exists(rutaInstalacion())
+            && getAfter(rutaInstalacion()).data.propietario == request.auth.uid);
+    }
+
+    match /categorias/{id} {
+      allow read: if activo();
+      allow write: if esGerente()
+        || (conSesion() && !exists(rutaInstalacion())
+            && getAfter(rutaInstalacion()).data.propietario == request.auth.uid);
+    }
+
+    match /productos/{id} {
+      allow read: if activo();
+      allow create, delete: if esGerente();
+      // La caja solo puede mover existencias (ventas y devoluciones).
+      allow update: if esGerente()
+        || (activo() && soloCambia(['stock', 'actualizado'])
+            && request.resource.data.stock is number);
+    }
+
+    match /fotos/{id} {
+      allow read: if activo();
+      allow write: if esGerente();
+    }
+
+    // ── Cajas y turnos ──────────────────────────────────────────────────────
+    match /cajas/{id} {
+      allow read: if activo();
+      allow create, delete: if esGerente();
+      allow update: if esGerente()
+        || (activo() && soloCambia(['consecutivo', 'turno_id', 'actualizado']));
+      allow create: if conSesion() && !exists(rutaInstalacion())
+        && getAfter(rutaInstalacion()).data.propietario == request.auth.uid;
+    }
+
+    match /turnos/{id} {
+      allow read: if activo();
+      allow create: if activo()
+        && request.resource.data.estado == 'abierto'
+        && request.resource.data.fondo_inicial is number
+        && request.resource.data.fondo_inicial >= 0;
+      // Un turno cerrado ya no se puede modificar (ni siquiera el gerente).
+      allow update: if activo() && resource.data.estado == 'abierto'
+        && request.resource.data.caja_id == resource.data.caja_id
+        && request.resource.data.fondo_inicial == resource.data.fondo_inicial
+        && request.resource.data.abierto == resource.data.abierto;
+      allow delete: if false;
+    }
+
+    // ── Ventas y devoluciones ───────────────────────────────────────────────
+    match /ventas/{id} {
+      allow read: if activo();
+      allow create: if activo()
+        && request.resource.data.tipo in ['venta', 'devolucion']
+        && request.resource.data.total is number
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.fecha is timestamp
+        && ((request.resource.data.tipo == 'venta' && request.resource.data.total >= 0)
+            || (request.resource.data.tipo == 'devolucion' && request.resource.data.total <= 0));
+      // Una venta no se edita: solo se le anota lo que se ha devuelto.
+      allow update: if activo() && resource.data.tipo == 'venta'
+        && soloCambia(['devuelto', 'estado', 'total_devuelto', 'actualizado']);
+      allow delete: if false;
+    }
+
+    // ── Bitácoras (solo se agregan, nunca se editan ni se borran) ──────────
+    match /movimientos_stock/{id} {
+      allow read: if activo();
+      allow create: if activo()
+        && request.resource.data.cantidad is number
+        && request.resource.data.fecha is timestamp;
+      allow update, delete: if false;
+    }
+
+    match /actividad/{id} {
+      allow read: if esGerente();
+      allow create: if activo() && request.resource.data.fecha is timestamp;
+      allow update, delete: if false;
+    }
+  }
+}

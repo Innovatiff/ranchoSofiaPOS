@@ -1,0 +1,21 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "movimientos_stock",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "producto_id", "order": "ASCENDING" },
+        { "fieldPath": "fecha", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "turnos",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "caja_id", "order": "ASCENDING" },
+        { "fieldPath": "abierto", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
