@@ -2,7 +2,7 @@
 // Estrategia: red primero para el código de la app (siempre la versión más reciente
 // cuando hay internet) y caché como respaldo para abrir sin conexión.
 // Los datos los sincroniza Firestore por su cuenta; aquí solo se guardan archivos.
-const CACHE = 'rancho-sofia-v2';
+const CACHE = 'rancho-sofia-v3';
 const BASE = [
   '/', '/backoffice/', '/caja/', '/app/',
   '/compartido/base.css', '/compartido/ui.js', '/compartido/datos.js', '/compartido/calculos.js', '/compartido/firebase.js',

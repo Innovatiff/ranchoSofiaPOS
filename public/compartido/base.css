@@ -514,3 +514,12 @@ button.lista-item:hover, a.lista-item:hover { background: rgba(239, 224, 200, .4
 .barra-h-nombre small { flex: none; }
 .barra-h-pista { height: 8px; background: var(--cafe-100); border-radius: 0 4px 4px 0; overflow: hidden; }
 .barra-h-pista i { display: block; height: 100%; background: #a3622a; border-radius: 0 4px 4px 0; }
+
+/* ── Pantallas táctiles: zonas de toque de 40 px o más ──────────────────── */
+@media (pointer: coarse) {
+  .chip { min-height: 40px; }
+  .segmento button { min-height: 40px; }
+  .enlace { min-height: 40px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 640px) { .modal-cab .btn-icono { width: 44px; height: 44px; margin: -4px -8px -4px 0; } }
+.renglon > .crece { min-width: 0; overflow-wrap: anywhere; }
