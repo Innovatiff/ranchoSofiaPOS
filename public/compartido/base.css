@@ -444,7 +444,8 @@ button.lista-item:hover, a.lista-item:hover { background: rgba(239, 224, 200, .4
 .totales > .gran-total { font-size: 1.25rem; font-weight: 700; color: var(--tinta); font-family: var(--fuente-titulo); padding-top: 6px; }
 .datos-pares { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; background: var(--cafe-50); border-radius: var(--r); padding: 12px 14px; }
 .datos-pares span { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-3); font-weight: 650; }
-.datos-pares strong { font-weight: 600; font-size: .92rem; }
+.datos-pares > div { min-width: 0; }
+.datos-pares strong { font-weight: 600; font-size: .92rem; overflow-wrap: anywhere; }
 .paso-cant { display: inline-flex; align-items: center; border: 1px solid var(--linea-2); border-radius: 10px; overflow: hidden; background: #fff; }
 .paso-cant button { width: 36px; height: 36px; border: 0; background: transparent; display: grid; place-items: center; color: var(--cafe-600); }
 .paso-cant button:hover { background: var(--cafe-50); }
@@ -508,6 +509,8 @@ button.lista-item:hover, a.lista-item:hover { background: rgba(239, 224, 200, .4
 .barras-h { display: flex; flex-direction: column; gap: 13px; }
 .barra-h-cab { display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; margin-bottom: 5px; }
 .barra-h-cab small { color: var(--tinta-3); font-size: .78rem; }
-.barra-h-cab strong { font-weight: 650; }
+.barra-h-cab strong { font-weight: 650; flex: none; }
+.barra-h-nombre { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.barra-h-nombre small { flex: none; }
 .barra-h-pista { height: 8px; background: var(--cafe-100); border-radius: 0 4px 4px 0; overflow: hidden; }
 .barra-h-pista i { display: block; height: 100%; background: #a3622a; border-radius: 0 4px 4px 0; }

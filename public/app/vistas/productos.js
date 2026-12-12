@@ -90,13 +90,14 @@ export function vistaProductos(el, params) {
         <button type="button" class="lista-item prod-item ${p.activo === false ? 'inactivo' : ''}" data-producto="${p.id}">
           ${fotoProducto(p, 48)}
           <div class="crece">
-            <div class="titulo"><span class="corta">${p.nombre}</span></div>
-            <div class="sub">${p.detalle ? html`<span class="corta" style="max-width:46%">${p.detalle}</span>` : ''}
+            <div class="titulo"><span class="dos-lineas">${p.nombre}</span></div>
+            <div class="sub">${p.detalle ? html`<span class="corta">${p.detalle}</span>` : ''}
               ${p.activo === false ? insignia('Inactivo', 'neutro') : insigniaStock(p)}</div>
           </div>
           <div class="monto precio">${dinero(precioFinal(p, tasaBp()))}<small>${p.codigo ? html`${ico('barcode', 12)} con código` : p.sku || ''}</small></div>
         </button>`)}</div></div>
-      ${hallados.length > LIMITE ? html`<p class="chico texto-3 centro mt-2">Se muestran los primeros ${LIMITE}. Escriba en el buscador para encontrar los demás.</p>` : ''}`);
+      ${hallados.length > LIMITE ? html`<p class="chico texto-3 centro mt-2">Se muestran los primeros ${LIMITE}. Escriba en el buscador para encontrar los demás.</p>` : ''}
+      <div class="espacio-flotante" aria-hidden="true"></div>`);
     hidratarFotos(lista);
   };
 

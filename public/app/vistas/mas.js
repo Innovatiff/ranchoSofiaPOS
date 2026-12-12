@@ -7,6 +7,9 @@ import {
 import { columnas, barrasH } from '../../compartido/graficas.js';
 import { abrirDetalleTurno } from '../acciones.js';
 
+// Evita que una hora ("7:30 p.m.") se parta entre dos renglones.
+const sinCorte = (texto) => String(texto).replace(/ /g, '\u00a0');
+
 // ── Menú ────────────────────────────────────────────────────────────────────
 
 export function vistaMas(el) {
@@ -233,7 +236,7 @@ export function vistaCajas(el) {
           <span class="ico-circulo ${cerrado ? '' : 't-ok'}">${ico(cerrado ? 'lock' : 'door-open', 18)}</span>
           <div class="crece">
             <div class="titulo"><span class="corta">${t.caja_nombre} · ${t.dia ? diaCorto(t.dia, { diaSemana: true }) : fechaHora(t.abierto, zona(), { soloFecha: true })}</span></div>
-            <div class="sub corta">${t.abierto_por?.nombre || ''} · ${fechaHora(t.abierto, zona(), { soloHora: true })}${cerrado ? ` – ${fechaHora(t.cerrado, zona(), { soloHora: true })}` : ''}</div>
+            <div class="sub dos-lineas">${t.abierto_por?.nombre || ''}\u00a0· ${sinCorte(fechaHora(t.abierto, zona(), { soloHora: true }))}${cerrado ? `\u00a0–\u00a0${sinCorte(fechaHora(t.cerrado, zona(), { soloHora: true }))}` : ''}</div>
             <div class="mt-1">${marca}</div>
           </div>
           <div class="monto">${cerrado ? dinero(t.resumen?.total || 0) : '—'}<small>${cerrado ? `${t.resumen?.transacciones || 0} venta${t.resumen?.transacciones === 1 ? '' : 's'}` : 'en curso'}</small></div>

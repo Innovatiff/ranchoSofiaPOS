@@ -47,7 +47,7 @@ export function vistaVentas(el) {
           <span class="ico-circulo ${esDev ? 't-peligro' : ''}">${ico(esDev ? 'undo-2' : 'receipt-text', 18)}</span>
           <div class="crece">
             <div class="titulo"><span class="fijo">${v.folio}</span></div>
-            <div class="sub corta">${[fechaHora(v.fecha, zona(), { soloHora: true }), v.empleado_nombre, textoPagos(v)].filter(Boolean).join(' · ')}</div>
+            <div class="sub dos-lineas">${[fechaHora(v.fecha, zona(), { soloHora: true }), v.empleado_nombre, textoPagos(v)].filter(Boolean).join('\u00a0· ')}</div>
             ${v.estado !== 'completada' || esDev ? html`<div class="mt-1">${insigniaVenta(v)}</div>` : ''}
           </div>
           <div class="monto ${esDev ? 'negativo' : ''}">${dinero(v.total_cobrado ?? v.total)}<small>${Math.abs(v.articulos || 0)} art.</small></div>

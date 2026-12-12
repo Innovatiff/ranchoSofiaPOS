@@ -121,7 +121,7 @@ export function barrasH(el, filas, { formato = String, vacio = 'Sin datos en est
   if (!filas.length || max === 0) { montar(el, html`<p class="texto-3 chico" style="padding:18px 0">${vacio}</p>`); return; }
   montar(el, html`<div class="barras-h">${filas.map((f) => html`
     <div class="barra-h" title="${f.nombre}: ${formato(f.valor)}">
-      <div class="barra-h-cab"><span class="corta">${f.nombre}${f.nota ? html` <small>${f.nota}</small>` : ''}</span><strong class="num">${formato(f.valor)}</strong></div>
+      <div class="barra-h-cab"><span class="barra-h-nombre"><span class="corta">${f.nombre}</span>${f.nota ? html`<small>${f.nota}</small>` : ''}</span><strong class="num">${formato(f.valor)}</strong></div>
       <div class="barra-h-pista"><i style="width:${Math.max(1.5, (Math.abs(f.valor) / max) * 100)}%"></i></div>
     </div>`)}</div>`);
 }

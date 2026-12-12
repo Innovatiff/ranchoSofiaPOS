@@ -155,8 +155,8 @@ function abrirAsignarCodigo(codigo) {
       ? hallados.map((p) => html`
         <button type="button" class="lista-item" data-id="${p.id}">
           ${fotoProducto(p, 40)}
-          <div class="crece"><div class="titulo"><span class="corta">${p.nombre}</span></div>
-            <div class="sub corta">${[p.detalle, p.sku, p.codigo ? `código ${p.codigo}` : 'sin código'].filter(Boolean).join(' · ')}</div></div>
+          <div class="crece"><div class="titulo"><span class="dos-lineas">${p.nombre}</span></div>
+            <div class="sub dos-lineas">${[p.detalle, p.sku, p.codigo ? `código ${p.codigo}` : 'sin código'].filter(Boolean).join(' · ')}</div></div>
           ${ico('chevron-right', 16, 'flecha')}
         </button>`)
       : html`<p class="chico texto-3 centro" style="padding:22px 12px">Ningún producto coincide con la búsqueda.</p>`);
