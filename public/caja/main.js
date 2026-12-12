@@ -208,7 +208,7 @@ function pintarAbrir() {
             <span class="apertura-ico">${ico('door-open', 24)}</span>
             <div><h2>Abrir ${S.caja.nombre}</h2><p class="texto-3 chico">Atiende ${S.empleado.nombre}</p></div>
           </div>
-          <div class="apertura-monto"><span>Fondo inicial (efectivo en la caja)</span><strong class="num" data-fondo>$0.00</strong></div>
+          <div class="apertura-monto"><span>Fondo inicial en efectivo</span><strong class="num" data-fondo>$0.00</strong></div>
           <div class="chips apertura-chips">
             ${[0, 5000, 10000, 15000, 20000].map((v) => html`<button type="button" class="chip" data-fondo-rapido="${v}">${v ? dinero(v).replace('.00', '') : 'Sin fondo'}</button>`)}
           </div>
@@ -268,7 +268,7 @@ function pintarVenta() {
         <section class="catalogo">
           <div class="cat-herramientas">
             <div class="buscador">${ico('search', 18)}
-              <input class="entrada entrada-g" type="search" id="buscar" placeholder="Buscar producto, clave o código…" autocomplete="off" enterkeyhint="search" value="${S.busqueda}">
+              <input class="entrada entrada-g" type="search" id="buscar" placeholder="${matchMedia('(max-width: 720px)').matches ? 'Buscar producto…' : 'Buscar producto, clave o código…'}" autocomplete="off" enterkeyhint="search" value="${S.busqueda}">
             </div>
             <button type="button" class="btn btn-sec btn-g cat-btn" data-accion="escanear" title="Escanear con la cámara">${ico('scan-barcode', 20)}<span>Escanear</span></button>
             <button type="button" class="btn btn-sec btn-g cat-btn" data-accion="libre" title="Vender un artículo que no está en el catálogo">${ico('circle-plus', 20)}<span>Artículo libre</span></button>
@@ -418,7 +418,7 @@ function pintarTicket() {
         <button type="button" class="btn btn-sec btn-ch" data-accion="pausar" ${lineas.length ? '' : 'disabled'}>${ico('pause', 16)} Poner en espera</button>
       </div>
       <div class="totales ticket-totales">
-        ${t.descuento ? html`<div class="positivo"><span>Descuento aplicado${g ? (g.tipo === 'porcentaje' ? ` (${g.valor}% al ticket)` : ' (al ticket)') : ''}</span><span class="num">−${dinero(t.descuento)}</span></div>` : ''}
+        ${t.descuento ? html`<div class="positivo"><span>${g ? (g.tipo === 'porcentaje' ? `Descuento (${g.valor}% al ticket)` : 'Descuento al ticket') : 'Descuento aplicado'}</span><span class="num">−${dinero(t.descuento)}</span></div>` : ''}
         <div><span>Subtotal</span><span class="num">${dinero(t.subtotal)}</span></div>
         <div><span>${imp}</span><span class="num">${dinero(t.impuesto)}</span></div>
       </div>
@@ -668,7 +668,7 @@ function abrirEspera() {
     return lista.length ? html`<div class="lista">${lista.map((e) => {
       const t = totales(e.ticket);
       return html`
-        <div class="lista-item">
+        <div class="lista-item espera-item">
           <span class="crece">
             <span class="titulo">${t.articulos} artículo${t.articulos === 1 ? '' : 's'} · <span class="num">${dinero(t.total)}</span></span>
             <span class="sub corta" style="display:block">${fechaHora(e.fecha, zona(), { soloHora: true })} · ${e.empleado} · ${e.ticket.lineas.map((l) => l.nombre).slice(0, 2).join(', ')}${e.ticket.lineas.length > 2 ? '…' : ''}</span>

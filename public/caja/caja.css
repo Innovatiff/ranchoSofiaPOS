@@ -22,7 +22,9 @@ body { touch-action: manipulation; }
 }
 .puerta > * { position: relative; z-index: 1; }
 .puerta-cab { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.puerta-estado { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .1); font-size: .82rem; font-weight: 600; color: #d9c3a3; }
+.puerta-cab .marca { min-width: 0; }
+.puerta-cab .marca strong { white-space: nowrap; }
+.puerta-estado { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .1); font-size: .82rem; font-weight: 600; color: #d9c3a3; white-space: nowrap; flex: none; }
 .puerta-estado i { width: 8px; height: 8px; border-radius: 50%; background: #a98e6f; }
 .puerta-estado.abierta { color: #cfe9d3; }
 .puerta-estado.abierta i { background: #6fcf85; box-shadow: 0 0 0 4px rgba(111, 207, 133, .2); }
@@ -46,7 +48,7 @@ body { touch-action: manipulation; }
 .persona small { color: #cdb596; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
 .puerta-aviso { margin-top: 28px; display: flex; gap: 10px; align-items: center; background: rgba(255, 255, 255, .08); padding: 14px 18px; border-radius: var(--r); max-width: 440px; text-align: left; }
 .puerta-pie { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.puerta-enlace { background: none; border: 0; color: #cdb596; font-weight: 600; font-size: .88rem; display: inline-flex; align-items: center; gap: 7px; padding: 8px 4px; }
+.puerta-enlace { min-height: 40px; background: none; border: 0; color: #cdb596; font-weight: 600; font-size: .88rem; display: inline-flex; align-items: center; gap: 7px; padding: 8px 4px; }
 .puerta-enlace:hover { color: #fff3dc; }
 .puerta-reloj { margin-left: auto; color: #a98e6f; font-size: .9rem; font-weight: 600; }
 
@@ -58,7 +60,7 @@ body { touch-action: manipulation; }
 .apertura-monto span { font-size: .76rem; font-weight: 650; color: var(--tinta-3); text-transform: uppercase; letter-spacing: .08em; }
 .apertura-monto strong { font-size: 2.2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; text-align: right; }
 .apertura-chips { flex-wrap: nowrap; }
-.apertura-chips .chip { padding: 7px 12px; }
+.apertura-chips .chip { padding: 7px 12px; flex: 1 1 auto; justify-content: center; }
 @media (max-height: 760px) { .apertura .teclado button { min-height: 46px; } .puerta-centro { padding: 12px 0; } }
 
 /* ── Pantalla de venta ──────────────────────────────────────────────────── */
@@ -71,7 +73,11 @@ body { touch-action: manipulation; }
   box-shadow: 0 2px 12px rgba(25, 14, 7, .35); position: relative; z-index: 5;
 }
 .barra::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--g-oro); opacity: .7; }
-.barra-der { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.barra .marca { flex: 0 1 auto; min-width: 0; }
+.barra .marca > div { min-width: 0; }
+.barra .marca strong, .barra .marca span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-der { display: flex; align-items: center; gap: 12px; min-width: 0; flex: none; }
+.barra .sin-conexion { white-space: nowrap; }
 .barra-reloj { color: #cdb596; font-weight: 600; font-size: .92rem; }
 .barra-cajero { display: flex; align-items: center; gap: 9px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .1); border-radius: 999px; padding: 4px 14px 4px 4px; color: inherit; min-width: 0; }
 .barra-cajero:hover { background: rgba(255, 255, 255, .14); }
@@ -94,7 +100,7 @@ body { touch-action: manipulation; }
 .cat-chips .chip { min-height: 40px; }
 .rejilla-prod {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 12px; align-content: start;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: max-content; padding: 2px 2px 20px; scrollbar-width: thin; scrollbar-color: var(--cafe-200) transparent;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: max-content; padding: 2px 2px 20px; margin: 0 -2px; scrollbar-width: thin; scrollbar-color: var(--cafe-200) transparent;
 }
 .rejilla-vacia { grid-column: 1 / -1; }
 
@@ -143,10 +149,10 @@ body { touch-action: manipulation; }
 @keyframes destello { from { background: rgba(232, 199, 128, .5); } to { background: transparent; } }
 .linea-info { background: none; border: 0; padding: 2px 0; text-align: left; min-width: 0; display: flex; flex-direction: column; gap: 1px; border-radius: 6px; }
 .linea-nombre { font-weight: 650; font-size: .92rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.linea-sub { font-size: .77rem; color: var(--tinta-3); }
-.linea-sub em { font-style: normal; font-weight: 650; color: var(--verde); margin-left: 4px; }
+.linea-sub { font-size: .77rem; color: var(--tinta-3); line-height: 1.35; }
+.linea-sub em { font-style: normal; font-weight: 650; color: var(--verde); margin-left: 4px; white-space: nowrap; }
 .linea-sub em.linea-alerta { color: var(--ambar); }
-.linea-total { min-width: 74px; text-align: right; font-size: .96rem; }
+.linea-total { min-width: 82px; text-align: right; font-size: .96rem; white-space: nowrap; }
 .linea .paso-cant button { width: 38px; height: 38px; }
 .linea .paso-cant output { width: 30px; }
 .paso-grande button { width: 48px; height: 48px; }
@@ -157,9 +163,11 @@ body { touch-action: manipulation; }
 .ticket-vacio p { font-size: .88rem; max-width: 22em; }
 
 .ticket-pie { flex: none; padding: 12px 16px; padding-bottom: max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--linea-2); background: var(--cafe-50); display: flex; flex-direction: column; gap: 10px; }
-.ticket-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.ticket-acciones .btn { --alto: 38px; }
+.ticket-acciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ticket-acciones .btn { --alto: 38px; min-width: 0; padding: 0 8px; overflow: hidden; }
 .ticket-totales { border-top: 0; padding-top: 0; margin-top: 0; }
+.ticket-totales > div > span:first-child { min-width: 0; }
+.ticket-totales .num { white-space: nowrap; flex: none; }
 .cobrar { justify-content: space-between; padding: 0 22px; }
 .cobrar span { font-size: 1.1rem; letter-spacing: .02em; }
 .cobrar strong { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
@@ -174,21 +182,36 @@ body { touch-action: manipulation; }
   .cat-btn span { display: none; }
   .cat-btn { padding: 0; width: 52px; }
   .barra-reloj { display: none; }
-  .linea { gap: 6px; padding: 9px 10px 9px 14px; }
-  .linea-total { min-width: 62px; font-size: .9rem; }
-  .linea .paso-cant button { width: 32px; height: 36px; }
-  .linea .paso-cant output { width: 24px; }
   .ticket-cab { padding-left: 14px; }
   .ticket-pie { padding: 10px 12px; }
   .cobrar { padding: 0 16px; }
 }
 
+/* ── Ticket angosto (tablet y pantallas de 1024): cada línea en dos renglones
+      para que el nombre no quede aplastado entre los controles ───────────── */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .linea { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'info total' 'info cant'; column-gap: 10px; row-gap: 5px; padding: 10px 12px 10px 14px; }
+  .linea-info { grid-area: info; align-self: center; }
+  .linea-total { grid-area: total; min-width: 0; }
+  .linea .paso-cant { grid-area: cant; justify-self: end; }
+  .linea .paso-cant button { width: 36px; height: 36px; }
+  .linea .paso-cant output { width: 28px; }
+  .ticket-acciones .btn .ico { display: none; }
+}
+
 /* ── Teléfono / pantallas angostas: el ticket es una hoja inferior ──────── */
 @media (max-width: 720px) {
   .cuerpo { grid-template-columns: minmax(0, 1fr); }
-  .catalogo { padding: 12px 12px 0; }
-  .rejilla-prod { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; padding-bottom: 96px; }
-  .barra { padding-left: 12px; padding-right: 12px; }
+  .catalogo { padding: 12px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+  .cat-herramientas { gap: 8px; }
+  .cat-herramientas .buscador .entrada { font-size: 1rem; }
+  .cat-chips { margin: 0 -16px; padding: 2px 16px; scroll-padding: 0 16px; }
+  .rejilla-prod { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; padding-bottom: 100px; }
+  .barra { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); gap: 10px; }
+  .barra-der { gap: 10px; }
+  /* Sin conexión: la marca se reduce al emblema para que el aviso quepa completo */
+  .barra:has(.sin-conexion:not([hidden])) .marca > div { display: none; }
+  .barra .sin-conexion { white-space: normal; line-height: 1.2; border-radius: 12px; padding: 5px 10px; max-width: 46vw; }
   .barra .marca strong { font-size: 1rem; }
   .barra-cajero { padding: 3px; }
   .barra-cajero-txt { display: none; }
@@ -199,11 +222,20 @@ body { touch-action: manipulation; }
     padding-top: env(safe-area-inset-top);
   }
   .ticket-abierto .ticket { transform: none; }
-  .ticket-cerrar { display: inline-grid; }
-  .ticket-cab { padding-left: 6px; }
+  .ticket-cerrar { display: inline-grid; width: 44px; height: 44px; }
+  .ticket-cab { padding: 8px 8px 8px 6px; }
   .ticket-cab h2 { margin-right: auto; }
+  .ticket-cab .btn-ch { --alto: 40px; }
+  .ticket-cab .btn-icono { width: 44px; height: 44px; }
+  .linea { gap: 8px; padding: 9px 16px; }
+  .linea-total { min-width: 76px; font-size: .92rem; }
+  .linea .paso-cant button { width: 40px; height: 40px; }
+  .linea .paso-cant output { width: 22px; }
+  .ticket-pie { padding: 12px 16px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .ticket-acciones .btn { --alto: 40px; }
+  .cobrar { padding: 0 18px; }
   .barra-ticket {
-    display: flex; align-items: center; gap: 12px; position: fixed; z-index: 20; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+    display: flex; align-items: center; gap: 12px; position: fixed; z-index: 20; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
     min-height: 58px; padding: 0 16px 0 10px; border: 0; border-radius: 16px; background: var(--g-oscuro); color: #cdb596; font-weight: 650; font-size: .98rem; text-align: left;
     box-shadow: 0 10px 30px rgba(25, 14, 7, .45);
   }
@@ -212,6 +244,26 @@ body { touch-action: manipulation; }
   .barra-ticket-cuenta { min-width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: rgba(255, 255, 255, .14); font-weight: 800; }
   .barra-ticket.con-articulos .barra-ticket-cuenta { background: var(--g-oro); color: #3a2408; }
   .ticket-abierto .barra-ticket { display: none; }
+}
+@media (max-width: 400px) {
+  .ticket-acciones .btn .ico { display: none; }
+  .linea { gap: 6px; }
+}
+
+/* ── Pantallas oscuras en teléfono: dos columnas de empleados ───────────── */
+@media (max-width: 520px) {
+  .puerta { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .puerta-cab .marca strong { font-size: 1.06rem; }
+  .puerta-estado { padding: 6px 12px; font-size: .78rem; }
+  .puerta-centro { padding: 20px 0; }
+  .puerta-rejilla { gap: 12px; margin-top: 24px; width: 100%; }
+  .persona { width: calc(50% - 6px); padding: 18px 10px 16px; }
+  .persona-avatar { width: 58px; height: 58px; font-size: 1.3rem; margin-bottom: 6px; }
+  .persona strong { font-size: .96rem; overflow-wrap: anywhere; }
+  .apertura { padding: 18px; }
+  .apertura-chips { gap: 6px; }
+  .apertura-chips .chip { padding: 7px 8px; }
+  .apertura-chips .chip:nth-child(n + 5) { display: none; }
 }
 
 /* ── Cobro ──────────────────────────────────────────────────────────────── */
@@ -265,7 +317,24 @@ body { touch-action: manipulation; }
   .modal-cobro .teclado button { min-height: 46px; }
   .cobro-recibido strong { font-size: 1.6rem; }
   .mixto-fila { grid-template-columns: 96px minmax(0, 1fr) auto; }
-  .cobro-confirmar { min-width: 0; }
+  .mixto-fila .btn-ch { --alto: 40px; }
+  .cobro-confirmar { min-width: 0; padding: 0 14px; }
+  .modal-cobro .modal-pie { flex-wrap: nowrap; }
+  .modal-cobro .modal-pie .btn-sec { flex: 0 0 auto; padding: 0 16px; }
+}
+@media (max-width: 400px) {
+  .cobro-sugerencias { gap: 6px; }
+  .cobro-sugerencias .chip { padding: 8px 10px; font-size: .86rem; }
+  .cobro-modos button { padding: 7px 4px; }
+}
+/* Teléfonos bajos: el cobro en efectivo cabe completo sin desplazarse */
+@media (max-width: 640px) and (max-height: 780px) {
+  .cobro-total { padding: 7px 14px 8px; }
+  .cobro-total strong { font-size: 1.9rem; }
+  .cobro-modos { margin: 8px 0; }
+  .cobro-panel[data-panel='efectivo'], .cobro-izq { gap: 8px; }
+  .cobro-recibido { padding: 6px 14px; }
+  .modal-cobro .teclado button { min-height: 42px; }
 }
 
 /* ── Venta registrada / caja cerrada ────────────────────────────────────── */
@@ -276,13 +345,15 @@ body { touch-action: manipulation; }
 .exito-etq { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 650; color: var(--tinta-3); }
 .exito-cambio { font-size: clamp(2.6rem, 9vw, 3.4rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
 .exito-datos { width: 100%; margin-top: 16px; text-align: left; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.modal-exito .modal-pie .btn { flex: 1; }
+.modal-exito .modal-pie { flex-wrap: nowrap; }
+.modal-exito .modal-pie .btn { flex: 1; min-width: 0; }
+@media (max-width: 400px) { .modal-exito .modal-pie .btn { padding: 0 10px; font-size: .95rem; } }
 
 /* ── Menú ───────────────────────────────────────────────────────────────── */
 .menu-resumen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; background: var(--g-oscuro); color: #f4e4c9; border-radius: var(--r-g); padding: 14px; margin-bottom: 12px; }
-.menu-resumen div { text-align: center; min-width: 0; }
+.menu-resumen div { text-align: center; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 3px; }
 .menu-resumen span { display: block; font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: #cdb596; font-weight: 650; }
-.menu-resumen strong { font-size: 1.08rem; font-weight: 700; color: #fff3dc; }
+.menu-resumen strong { font-size: 1.08rem; font-weight: 700; color: #fff3dc; white-space: nowrap; }
 .menu-lista { margin: 0 -8px; }
 .menu-item { padding: 12px 8px; border-radius: 12px; border-bottom: 0; min-height: 58px; }
 .menu-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--cafe-100); color: var(--cafe-600); flex: none; }
@@ -309,13 +380,43 @@ body { touch-action: manipulation; }
 @media (max-width: 760px) {
   .corte { grid-template-columns: 1fr; gap: 18px; }
 }
+.modal-corte .datos-pares { grid-template-columns: max-content minmax(0, 1fr); column-gap: 20px; }
+.modal-corte .datos-pares strong { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .modal-corte .modal-pie .izq { flex: 1 1 100%; margin-right: 0; }
+  .modal [data-motivos] { margin: 0 -18px; padding: 2px 18px; }
 }
 
-/* Los avisos van arriba al centro para no tapar el botón de cobrar */
-.avisos { top: calc(72px + env(safe-area-inset-top)); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); align-items: center; width: max-content; max-width: calc(100vw - 24px); }
-@media (max-width: 640px) { .avisos { left: 12px; right: 12px; transform: none; width: auto; align-items: stretch; } }
+/* ── Tickets en espera ──────────────────────────────────────────────────── */
+.espera-item .titulo { display: block; white-space: nowrap; }
+@media (max-width: 520px) {
+  .espera-item { flex-wrap: wrap; gap: 8px 10px; padding: 12px 14px; }
+  .espera-item .crece { flex: 1 1 100%; }
+  .espera-item .btn-icono { width: 40px; height: 40px; border: 1px solid var(--linea-2); }
+  .espera-item .btn-pri { flex: 1; --alto: 40px; }
+}
+
+/* ── Controles táctiles de la caja: mínimo 40px de alto ─────────────────── */
+.apertura-chips .chip, [data-desc-rapidos] .chip, [data-motivos] .chip { min-height: 40px; }
+[data-desc-tipo] button, .segmento[data-tipo] button { min-height: 40px; }
+.modal-corte .enlace.chico { min-height: 40px; margin: -11px 0; padding-left: 12px; }
+
+/* ── Descuentos: el selector de tipo cabe en pantallas angostas ─────────── */
+@media (max-width: 420px) {
+  [data-desc-tipo] button { padding: 8px 6px; font-size: .84rem; gap: 4px; }
+  [data-desc-tipo] button .ico { display: none; }
+}
+
+/* Los avisos se muestran sobre la barra superior, junto a la marca: ahí no tapan
+   el buscador, los productos, el ticket ni el botón de cobrar. */
+.avisos { top: calc(8px + env(safe-area-inset-top)); bottom: auto; left: 216px; right: auto; align-items: flex-start; width: max-content; max-width: min(420px, calc(100vw - 216px - 330px)); }
+.aviso { padding: 10px 16px; border: 1px solid rgba(232, 199, 128, .32); }
+/* Tablet: no hay hueco libre en la barra, el aviso cubre la marca (no es interactiva) */
+@media (max-width: 1000px) { .avisos { left: 12px; max-width: calc(100vw - 12px - 310px); } }
+@media (max-width: 720px) {
+  .avisos { left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); width: auto; max-width: none; align-items: stretch; }
+  .aviso { padding: 10px 14px; font-size: .86rem; max-width: none; min-height: 46px; }
+}
 
 /* El escáner continuo queda por debajo de los avisos */
 .modal-escaner .modal { max-width: 520px; }

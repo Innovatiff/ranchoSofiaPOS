@@ -21,7 +21,7 @@ export function abrirMenu() {
       ${r ? html`
         <div class="menu-resumen">
           <div><span>Ventas del turno</span><strong class="num">${dinero(r.total)}</strong></div>
-          <div><span>Transacciones</span><strong class="num">${r.transacciones}</strong></div>
+          <div><span>Tickets</span><strong class="num">${r.transacciones}</strong></div>
           <div><span>Efectivo en caja</span><strong class="num">${dinero(r.efectivo_esperado)}</strong></div>
         </div>` : ''}
       <div class="lista menu-lista">
@@ -75,7 +75,7 @@ export function abrirVentasTurno() {
     cuerpo: html`
       <form class="fila mb-2" data-folio>
         <div class="buscador"><span>${ico('search', 18)}</span>
-          <input class="entrada" name="folio" placeholder="Buscar por folio (ej. V1-00012)" autocomplete="off" autocapitalize="characters"></div>
+          <input class="entrada" name="folio" placeholder="Folio, ej. V1-00012" autocomplete="off" autocapitalize="characters"></div>
         <button class="btn btn-sec">Buscar</button>
       </form>
       <div class="tarjeta" data-lista>${filas()}</div>`,
