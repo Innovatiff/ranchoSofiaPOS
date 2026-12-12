@@ -54,7 +54,7 @@ export function vista(el) {
     montar(el.querySelector('[data-hoy]'), html`
       <div class="kpi-nombre">Ventas de hoy</div>
       <div class="kpi-valor" style="font-size:2.4rem">${dinero(r.ventas_netas)}</div>
-      <div class="kpi-nota">${numero(r.transacciones)} venta${r.transacciones === 1 ? '' : 's'} · ticket promedio ${dinero(r.ticket_promedio)}${r.num_devoluciones ? ` · ${r.num_devoluciones} devolución${r.num_devoluciones > 1 ? 'es' : ''}` : ''}</div>`);
+      <div class="kpi-nota">${numero(r.transacciones)} venta${r.transacciones === 1 ? '' : 's'} · ticket promedio ${dinero(r.ticket_promedio)}${r.num_devoluciones ? ` · ${r.num_devoluciones} ${r.num_devoluciones === 1 ? 'devolución' : 'devoluciones'}` : ''}</div>`);
     barrasH(el.querySelector('[data-metodos]'), r.por_metodo.map((m) => ({ nombre: METODOS[m.metodo] || m.metodo, valor: m.total, nota: `${m.pagos} pago${m.pagos === 1 ? '' : 's'}` })),
       { formato: dinero, vacio: 'Aún no hay cobros hoy.' });
     const ult = el.querySelector('[data-ultimas]');
@@ -62,7 +62,7 @@ export function vista(el) {
     else {
       montar(ult, html`<div class="tabla-caja"><table class="tabla tabla-compacta"><tbody>${ventas.slice(0, 8).map((v) => html`
         <tr class="clic" data-venta="${v.id}">
-          <td><div class="fuerte">${v.folio}</div><div class="mini texto-3">${fechaHora(v.fecha, zona(), { soloHora: true })} · ${v.empleado_nombre}</div></td>
+          <td><div class="fuerte nowrap">${v.folio}</div><div class="mini texto-3 corta">${fechaHora(v.fecha, zona(), { soloHora: true })} · ${v.empleado_nombre}</div></td>
           <td>${v.tipo === 'devolucion' || v.estado !== 'completada' ? insigniaVenta(v) : html`<span class="chico texto-2">${textoPagos(v)}</span>`}</td>
           <td class="der num fuerte ${v.total < 0 ? 'negativo' : ''}">${dinero(v.total)}</td>
         </tr>`)}</tbody></table></div>`);

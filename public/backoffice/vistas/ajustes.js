@@ -179,7 +179,7 @@ function apps(panel) {
   const app = (clave, nombre, texto, ruta) => html`<div class="enlace-app">
     <img src="/compartido/img/${clave}-192.png" alt="">
     <div class="crece"><div class="fuerte">${nombre}</div><div class="chico texto-3">${texto}</div><code>${base}${ruta}</code></div>
-    <div class="col" style="gap:6px"><a class="btn btn-sec btn-ch" href="${ruta}" target="_blank" rel="noopener">${ico('external-link', 14)} Abrir</a>
+    <div class="acciones-app"><a class="btn btn-sec btn-ch" href="${ruta}" target="_blank" rel="noopener">${ico('external-link', 14)} Abrir</a>
       <button type="button" class="btn btn-fantasma btn-ch" data-copiar="${base}${ruta}">${ico('copy', 14)} Copiar</button></div>
   </div>`;
   montar(panel, html`<section class="tarjeta"><div class="tarjeta-cuerpo">

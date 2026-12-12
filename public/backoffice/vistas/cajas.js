@@ -47,7 +47,7 @@ export function vista(el) {
     montar(cont, html`<div class="tabla-caja"><table class="tabla">
       <thead><tr><th>Caja</th><th>Apertura</th><th>Cierre</th><th>Abrió / cerró</th><th class="der">Ventas</th><th class="der">Esperado</th><th class="der">Contado</th><th class="der">Diferencia</th></tr></thead>
       <tbody>${turnos.map((t) => html`<tr class="clic" data-turno="${t.id}">
-        <td class="fuerte">${t.caja_nombre}</td>
+        <td class="fuerte nowrap">${t.caja_nombre}</td>
         <td class="num">${fechaHora(t.abierto, zona())}</td>
         <td class="num">${t.estado === 'cerrado' ? fechaHora(t.cerrado, zona()) : html`<span class="insignia insignia-ok">Abierto</span>`}</td>
         <td class="texto-2">${t.abierto_por?.nombre || '—'}${t.cerrado_por ? ` / ${t.cerrado_por.nombre}` : ''}</td>
@@ -152,7 +152,7 @@ export async function abrirCorte(turnoId, alCambiarTurno = null) {
       ${turno.notas ? html`<p class="chico texto-2 mt-2">Notas: ${turno.notas}</p>` : ''}
       <div class="form-seccion">Transacciones (${ventas.length})</div>
       ${ventas.length ? html`<div class="tabla-caja" style="max-height:240px;border:1px solid var(--linea)"><table class="tabla tabla-compacta"><tbody>
-        ${ventas.map((v) => html`<tr class="clic" data-venta="${v.id}"><td class="fuerte">${v.folio}</td><td class="num">${fechaHora(v.fecha, zona(), { soloHora: true })}</td><td>${v.empleado_nombre}</td><td>${insigniaVenta(v)}</td><td class="der num fuerte ${v.total < 0 ? 'negativo' : ''}">${dinero(v.total)}</td></tr>`)}
+        ${ventas.map((v) => html`<tr class="clic" data-venta="${v.id}"><td class="fuerte nowrap">${v.folio}</td><td class="num">${fechaHora(v.fecha, zona(), { soloHora: true })}</td><td>${v.empleado_nombre}</td><td>${insigniaVenta(v)}</td><td class="der num fuerte ${v.total < 0 ? 'negativo' : ''}">${dinero(v.total)}</td></tr>`)}
       </tbody></table></div>` : html`<p class="texto-3 chico">Sin ventas en este turno.</p>`}`,
     pie: html`
       ${cerrado ? '' : html`<button type="button" class="btn btn-peligro-suave izq" data-cerrar-turno>${ico('lock', 16)} Cerrar turno desde aquí</button>`}

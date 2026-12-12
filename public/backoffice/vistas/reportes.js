@@ -37,7 +37,7 @@ export function vista(el) {
       </div>
       <div class="rejilla rejilla-4 mt-2">
         ${kpi({ nombre: 'Artículos vendidos', valor: numero(r.articulos), nota: r.transacciones ? `${(r.articulos / r.transacciones).toFixed(1)} por venta` : '' })}
-        ${kpi({ nombre: 'Devoluciones', valor: dinero(Math.abs(r.devoluciones)), nota: `${r.num_devoluciones} devolución${r.num_devoluciones === 1 ? '' : 'es'}` })}
+        ${kpi({ nombre: 'Devoluciones', valor: dinero(Math.abs(r.devoluciones)), nota: `${r.num_devoluciones} ${r.num_devoluciones === 1 ? 'devolución' : 'devoluciones'}` })}
         ${kpi({ nombre: 'Descuentos otorgados', valor: dinero(r.descuentos) })}
         ${kpi({ nombre: 'Costo de lo vendido', valor: dinero(r.costo) })}
       </div>

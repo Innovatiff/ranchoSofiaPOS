@@ -49,7 +49,7 @@ export function vista(el) {
         <tr class="clic" data-venta="${v.id}">
           <td class="fuerte nowrap">${v.folio}</td>
           <td class="num">${fechaHora(v.fecha, zona())}</td>
-          <td>${v.caja_nombre || '—'}</td>
+          <td class="nowrap">${v.caja_nombre || '—'}</td>
           <td>${v.empleado_nombre || '—'}</td>
           <td class="cen num">${Math.abs(v.articulos || 0)}</td>
           <td>${textoPagos(v)}</td>

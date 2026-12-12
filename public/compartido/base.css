@@ -75,6 +75,8 @@ body {
   font-feature-settings: 'cv11', 'ss03';
 }
 body.con-modal { overflow: hidden; }
+/* Nada puede ensanchar la página: en teléfono eso descuadra todo lo demás (modales, barras fijas). */
+html, body { max-width: 100%; overflow-x: clip; }
 h1, h2, h3, h4 { font-family: var(--fuente-titulo); font-weight: 650; margin: 0; letter-spacing: -.01em; line-height: 1.2; text-wrap: balance; }
 h1 { font-size: 1.7rem; } h2 { font-size: 1.25rem; } h3 { font-size: 1.05rem; } h4 { font-size: .95rem; }
 p { margin: 0; }
@@ -224,11 +226,15 @@ select.entrada {
 .tarjeta-oscura .texto-2, .tarjeta-oscura .texto-3 { color: #cdb596; }
 
 /* Indicadores (KPI) */
-.kpi { padding: 16px 18px; position: relative; overflow: hidden; }
-.kpi .kpi-nombre { font-size: .78rem; font-weight: 600; color: var(--tinta-3); text-transform: uppercase; letter-spacing: .08em; display: flex; align-items: center; gap: 7px; }
-.kpi .kpi-valor { font-size: 1.8rem; font-weight: 700; margin-top: 8px; line-height: 1.1; letter-spacing: -.025em; }
+.kpi { padding: 16px 18px; position: relative; overflow: hidden; container-type: inline-size; }
+.kpi > .fila-entre { align-items: flex-start; }
+.kpi .kpi-nombre { font-size: .78rem; font-weight: 600; color: var(--tinta-3); text-transform: uppercase; letter-spacing: .08em; display: flex; align-items: center; gap: 7px; min-width: 0; line-height: 1.35; }
+/* El número se achica en tarjetas angostas para que cifras largas no se salgan. */
+.kpi .kpi-valor { font-size: 1.8rem; font-size: clamp(1.2rem, 15.5cqi, 1.8rem); font-weight: 700; margin-top: 8px; line-height: 1.1; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .kpi .kpi-nota { font-size: .8rem; color: var(--tinta-3); margin-top: 6px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-.kpi .kpi-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--cafe-100); color: var(--cafe-600); }
+.kpi .kpi-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--cafe-100); color: var(--cafe-600); flex: none; }
+/* En tarjetas angostas (teléfono, 4 columnas apretadas) el icono cede su lugar al nombre. */
+@container (max-width: 180px) { .kpi .kpi-ico { display: none; } }
 .kpi-heroe { background: var(--g-cuero); color: #fff6e4; border: 0; box-shadow: 0 10px 30px rgba(84, 50, 24, .35); }
 .kpi-heroe::before { content: ''; position: absolute; inset: 0; background: radial-gradient(420px 200px at 100% 0%, rgba(236, 200, 120, .35), transparent 70%); pointer-events: none; }
 .kpi-heroe .kpi-nombre { color: #f0d9b2; }
@@ -422,7 +428,11 @@ button.lista-item:hover, a.lista-item:hover { background: rgba(239, 224, 200, .4
 .resumen-precio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--cafe-50); border: 1px dashed var(--linea-2); border-radius: var(--r); padding: 12px; }
 .resumen-precio div { text-align: center; }
 .resumen-precio span { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-3); font-weight: 650; }
-.resumen-precio strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.resumen-precio strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 6px; }
+.resumen-precio strong b { font-weight: inherit; white-space: nowrap; }
+.resumen-precio strong i { font-style: normal; font-size: .82rem; font-weight: 650; color: var(--tinta-3); white-space: nowrap; }
+.resumen-precio strong.negativo i { color: inherit; }
+@media (max-width: 520px) { .resumen-precio { padding: 10px 6px; gap: 4px; } .resumen-precio span { font-size: .64rem; letter-spacing: .05em; } .resumen-precio strong { font-size: .98rem; } }
 
 /* ── Detalle de venta / recibo en pantalla ──────────────────────────────── */
 .renglones { display: flex; flex-direction: column; }

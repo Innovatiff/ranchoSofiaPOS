@@ -45,7 +45,7 @@ export function vista(el) {
     const r = resumirVentas(deHoy, { categorias: estado.categorias }); const ra = resumirVentas(deAyer);
     montar(el.querySelector('[data-kpis]'), html`
       ${kpi({ nombre: 'Ventas de hoy', valor: dinero(r.ventas_netas), icono: 'dollar-sign', heroe: true, nota: delta(r.ventas_netas, ra.ventas_netas) })}
-      ${kpi({ nombre: 'Transacciones', valor: numero(r.transacciones), icono: 'receipt', nota: html`${numero(r.articulos)} artículos${r.num_devoluciones ? ` · ${r.num_devoluciones} devolución${r.num_devoluciones > 1 ? 'es' : ''}` : ''}` })}
+      ${kpi({ nombre: 'Transacciones', valor: numero(r.transacciones), icono: 'receipt', nota: html`${numero(r.articulos)} artículos${r.num_devoluciones ? ` · ${r.num_devoluciones} ${r.num_devoluciones === 1 ? 'devolución' : 'devoluciones'}` : ''}` })}
       ${kpi({ nombre: 'Ticket promedio', valor: dinero(r.ticket_promedio), icono: 'shopping-bag', nota: ra.ticket_promedio ? html`Ayer ${dinero(ra.ticket_promedio)}` : 'Por venta' })}
       ${kpi({ nombre: 'Ganancia bruta', valor: dinero(r.utilidad), icono: 'trending-up', nota: r.margen != null ? html`Margen ${r.margen.toFixed(0)}% · sin ${estado.config.impuesto_nombre}` : 'Ventas menos costo' })}`);
 

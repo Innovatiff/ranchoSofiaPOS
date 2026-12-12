@@ -273,7 +273,7 @@ export function abrirFormularioProducto({ producto = null, plantilla = null, cod
     m.el.querySelector('[data-resumen]').innerHTML = html`
       <div><span>Sin ${imp}</span><strong>${dinero(neto)}</strong></div>
       <div><span>El cliente paga</span><strong>${dinero(final)}</strong></div>
-      <div><span>Ganancia</span><strong class="${mg != null && mg < 0 ? 'negativo' : ''}">${costo ? `${dinero(neto - costo)} · ${mg == null ? '—' : mg.toFixed(0) + '%'}` : '—'}</strong></div>`.toString();
+      <div><span>Ganancia</span><strong class="${mg != null && mg < 0 ? 'negativo' : ''}">${costo ? html`<b>${dinero(neto - costo)}</b> <i>${mg == null ? '—' : mg.toFixed(0) + '%'}</i>` : '—'}</strong></div>`.toString();
     form.incluye_impuesto.closest('.interruptor').style.opacity = d.gravable ? 1 : 0.45;
     m.el.querySelectorAll('[data-solo-stock]').forEach((el) => { el.style.display = d.controla_stock ? '' : 'none'; });
   };
