@@ -29,6 +29,7 @@ export const CONFIG_DEFECTO = {
   impuesto_bp: 1300,
   precios_incluyen_impuesto: false,
   redondeo_efectivo: true,
+  recibo_auto: true,
   zona: ZONA_DEFECTO,
   recibo_pie: '¡Gracias por su compra!',
   recibo_politica: 'Cambios y devoluciones dentro de 14 días con su recibo.',
@@ -246,7 +247,7 @@ function limpiarConfig(c) {
   if (c.impuesto_bp != null) s.impuesto_bp = Math.min(5000, Math.max(0, Math.round(Number(c.impuesto_bp) || 0)));
   if (c.descuento_max_cajero != null) s.descuento_max_cajero = Math.min(100, Math.max(0, Number(c.descuento_max_cajero) || 0));
   if (c.stock_minimo_defecto != null) s.stock_minimo_defecto = Math.max(0, Math.round(Number(c.stock_minimo_defecto) || 0));
-  for (const k of ['precios_incluyen_impuesto', 'redondeo_efectivo']) if (c[k] != null) s[k] = !!c[k];
+  for (const k of ['precios_incluyen_impuesto', 'redondeo_efectivo', 'recibo_auto']) if (c[k] != null) s[k] = !!c[k];
   return s;
 }
 

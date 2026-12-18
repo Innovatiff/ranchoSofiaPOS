@@ -67,6 +67,8 @@ function ventas(panel) {
     <h3 class="mt-2">Cobro</h3>
     <label class="interruptor"><input type="checkbox" name="redondeo_efectivo" ${c.redondeo_efectivo !== false ? 'checked' : ''}><span class="pista"></span>
       <span class="texto"><strong>Redondear el efectivo a 5 centavos</strong><span>Regla canadiense: solo aplica a pagos en efectivo</span></span></label>
+    <label class="interruptor"><input type="checkbox" name="recibo_auto" ${c.recibo_auto !== false ? 'checked' : ''}><span class="pista"></span>
+      <span class="texto"><strong>Imprimir el recibo al confirmar el cobro</strong><span>La caja lo manda a la impresora sin tener que tocar «Imprimir recibo»</span></span></label>
     <div class="form-rejilla">
       <div class="campo"><label for="aj-desc">Descuento máximo del cajero (%)</label><input class="entrada" id="aj-desc" name="descuento_max_cajero" inputmode="numeric" value="${c.descuento_max_cajero}">
         <span class="ayuda">Arriba de este porcentaje se pide el PIN de un gerente.</span></div>

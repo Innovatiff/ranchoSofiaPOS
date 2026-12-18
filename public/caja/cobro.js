@@ -152,6 +152,7 @@ export function abrirCobro() {
       S.acciones.ticketCobrado?.();
       m.cerrar();
       mostrarExito(venta);
+      if (estado.config.recibo_auto !== false) imprimirRecibo(venta);
     } catch (err) { avisarError(err); boton.disabled = false; }
   };
   $('[data-confirmar]').addEventListener('click', confirmar);
