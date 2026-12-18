@@ -7,7 +7,7 @@ import {
 } from './firebase.js';
 import {
   collection, doc, getDoc, getDocs, getDocFromCache, setDoc, updateDoc, onSnapshot, query, where,
-  orderBy, limit, writeBatch, increment, arrayUnion, Timestamp,
+  orderBy, limit, startAfter, writeBatch, increment, arrayUnion, Timestamp,
 } from '../vendor/firebase/firebase-firestore.js';
 import {
   calcularTicket, resolverPagos, redondearEfectivo, diaLocal, horaLocal, inicioDeDia, sumarDias,
@@ -234,7 +234,7 @@ function anotarActividad(lote, { tipo, mensaje, monto = null, ref = null, caja =
 }
 
 export function observarActividad(cuantos, cb) {
-  return onSnapshot(query(col('actividad'), orderBy('fecha', 'desc'), limit(cuantos)), (s) => cb(s.docs.map(conId)), (e) => console.error(e));
+  return onSnapshot(query(col('actividad'), orderBy('fecha', 'desc'), limit(Math.min(cuantos, 500))), (s) => cb(s.docs.map(conId)), (e) => console.error(e));
 }
 
 // ── Configuración ───────────────────────────────────────────────────────────
@@ -461,7 +461,7 @@ export async function ajustarStock(id, { tipo, cantidad, nota = '', costo = null
 
 export async function consultarMovimientos({ productoId = null, cuantos = 100 } = {}) {
   const filtros = productoId ? [where('producto_id', '==', productoId)] : [];
-  const s = await getDocs(query(col('movimientos_stock'), ...filtros, orderBy('fecha', 'desc'), limit(cuantos)));
+  const s = await getDocs(query(col('movimientos_stock'), ...filtros, orderBy('fecha', 'desc'), limit(Math.min(cuantos, 2000))));
   return s.docs.map(conId);
 }
 
@@ -634,7 +634,7 @@ export async function obtenerTurno(id) {
   return s.exists() ? conId(s) : null;
 }
 export async function listarTurnos(cuantos = 60) {
-  return (await getDocs(query(col('turnos'), orderBy('abierto', 'desc'), limit(cuantos)))).docs.map(conId);
+  return (await getDocs(query(col('turnos'), orderBy('abierto', 'desc'), limit(Math.min(cuantos, 500))))).docs.map(conId);
 }
 const ms = (v) => (v?.toMillis ? v.toMillis() : 0);
 const ordenarPorFecha = (lista) => lista.sort((a, b) => ms(b.fecha) - ms(a.fecha));
@@ -802,11 +802,20 @@ export function devolverVenta(venta, { renglones, metodo = 'efectivo', reingresa
 }
 
 /** Ventas y devoluciones entre dos días locales (inclusive). */
-export async function consultarVentas({ desde, hasta, cuantos = 5000 }) {
+export async function consultarVentas({ desde, hasta, cuantos = 5000, pagina = 2000 }) {
   const ini = Timestamp.fromDate(inicioDeDia(desde, zona()));
   const fin = Timestamp.fromDate(inicioDeDia(sumarDias(hasta, 1), zona()));
-  const s = await getDocs(query(col('ventas'), where('fecha', '>=', ini), where('fecha', '<', fin), orderBy('fecha', 'desc'), limit(cuantos)));
-  return s.docs.map(conId);
+  // Firestore no acepta pedir más de 10,000 documentos de una vez: se lee por páginas.
+  const base = [col('ventas'), where('fecha', '>=', ini), where('fecha', '<', fin), orderBy('fecha', 'desc')];
+  const docs = []; let ultimo = null;
+  while (docs.length < cuantos) {
+    const tramo = Math.max(1, Math.min(pagina, 2000, cuantos - docs.length));
+    const s = await getDocs(query(...base, ...(ultimo ? [startAfter(ultimo)] : []), limit(tramo)));
+    docs.push(...s.docs);
+    if (s.docs.length < tramo) break;
+    ultimo = s.docs[s.docs.length - 1];
+  }
+  return docs.map(conId);
 }
 
 /** Escucha en vivo las ventas desde el inicio de un día local. */
