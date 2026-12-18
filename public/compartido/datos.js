@@ -471,6 +471,8 @@ export async function importarProductos(filas) {
   let creados = 0;
   const cats = new Map(estado.categorias.map((c) => [normalizar(c.nombre), c.id]));
   const codigos = new Set(estado.productos.map((p) => String(p.codigo || '').toLowerCase()).filter(Boolean));
+  const claves = new Set(estado.productos.map((p) => String(p.sku || '').toLowerCase()).filter(Boolean));
+  let automaticas = 0;
   let lote = writeBatch(db); let ops = 0;
   const vaciar = async () => { if (ops) { await seguir(lote.commit()); lote = writeBatch(db); ops = 0; } };
   for (const f of filas) {
@@ -489,13 +491,19 @@ export async function importarProductos(filas) {
     let codigo = String(f.codigo || '').trim();
     if (codigo && codigos.has(codigo.toLowerCase())) codigo = '';
     if (codigo) codigos.add(codigo.toLowerCase());
-    const stock = Math.max(0, Math.round(Number(f.stock) || 0));
+    // Sin dato de existencias el producto entra sin control de inventario (se activa solo al hacer un conteo o entrada).
+    const conStock = f.stock != null && f.stock !== '';
+    const stock = conStock ? Math.max(0, Math.round(Number(f.stock) || 0)) : 0;
+    // Conserva la clave que ya usa la tienda; si falta o está repetida se asigna una nueva.
+    let sku = String(f.sku || '').trim().slice(0, 40);
+    if (!sku || claves.has(sku.toLowerCase())) sku = siguienteSku(automaticas++);
+    claves.add(sku.toLowerCase());
     const ref = doc(col('productos'));
     lote.set(ref, {
-      nombre: nombre.slice(0, 120), detalle: String(f.detalle || '').trim().slice(0, 80), sku: siguienteSku(creados), codigo, categoria_id,
+      nombre: nombre.slice(0, 120), detalle: String(f.detalle || '').trim().slice(0, 80), sku, codigo, categoria_id,
       precio: Math.round(f.precio), costo: Math.max(0, Math.round(f.costo || 0)), gravable: true,
       incluye_impuesto: f.incluye_impuesto != null ? !!f.incluye_impuesto : !!estado.config.precios_incluyen_impuesto,
-      controla_stock: true, stock, stock_minimo: estado.config.stock_minimo_defecto || 0, activo: true, foto_v: 0, eliminado: false, creado: t, actualizado: t,
+      controla_stock: conStock, stock, stock_minimo: estado.config.stock_minimo_defecto || 0, activo: true, foto_v: 0, eliminado: false, creado: t, actualizado: t,
     }); ops++;
     if (stock > 0) {
       lote.set(doc(col('movimientos_stock')), { producto_id: ref.id, producto_nombre: nombre, tipo: 'inicial', cantidad: stock, nota: 'Importación', fecha: t, quien: quien().nombre, ref: null }); ops++;

@@ -230,11 +230,13 @@ function exportar(lista) {
 
 function abrirImportar() {
   let filas = [];
+  let incluyeDefecto = !!estado.config.precios_incluyen_impuesto;
   const m = abrirModal({
     titulo: 'Importar productos', ancho: 'g',
     cuerpo: html`
       <p class="texto-2 chico">Suba un archivo <strong>CSV</strong> (lo puede guardar desde Excel) con estas columnas. Solo <em>nombre</em> y <em>precio</em> son obligatorias.</p>
-      <div class="nota-form mt-2 mb-2"><span class="num chico">${ENCABEZADOS.join(', ')}</span></div>
+      <div class="nota-form mt-2 mb-2"><span class="num chico">${[...ENCABEZADOS, 'sku'].join(', ')}</span></div>
+      <p class="texto-3 chico mb-2">Si deja <em>existencia</em> en blanco, el producto entra sin control de inventario.</p>
       <div class="fila envuelve">
         <label class="btn btn-pri">${ico('upload', 16)} Elegir archivo CSV<input type="file" accept=".csv,text/csv" hidden data-archivo></label>
         <button type="button" class="btn btn-fantasma" data-plantilla>${ico('download', 16)} Descargar plantilla</button>
@@ -250,25 +252,63 @@ function abrirImportar() {
     const cab = (tabla.shift() || []).map((c) => normalizar(c).replace(/\s+/g, '_'));
     const col = (...nombres) => cab.findIndex((c) => nombres.includes(c));
     const i = { nombre: col('nombre', 'producto', 'name'), detalle: col('detalle', 'talla', 'variante'), categoria: col('categoria', 'category'), precio: col('precio', 'precio_venta', 'price'),
-      costo: col('costo', 'cost'), stock: col('existencia', 'existencias', 'stock', 'cantidad'), codigo: col('codigo_barras', 'codigo', 'barcode'), incl: col('precio_incluye_impuesto', 'incluye_impuesto') };
+      costo: col('costo', 'cost'), stock: col('existencia', 'existencias', 'stock', 'cantidad'), codigo: col('codigo_barras', 'codigo', 'barcode'), incl: col('precio_incluye_impuesto', 'incluye_impuesto'), sku: col('sku', 'clave', 'clave_interna') };
     const vistaEl = m.el.querySelector('[data-vista]');
     if (i.nombre < 0 || i.precio < 0) { montar(vistaEl, html`<div class="error-form">${ico('circle-alert', 16)}<span>El archivo debe tener al menos las columnas "nombre" y "precio".</span></div>`); return; }
     filas = tabla.map((f) => ({
       nombre: (f[i.nombre] || '').trim(), detalle: i.detalle >= 0 ? f[i.detalle] : '', categoria: i.categoria >= 0 ? f[i.categoria] : '',
-      precio: aCentavos(f[i.precio]), costo: i.costo >= 0 ? aCentavos(f[i.costo]) || 0 : 0, stock: i.stock >= 0 ? Number(f[i.stock]) || 0 : 0,
-      codigo: i.codigo >= 0 ? (f[i.codigo] || '').trim() : '', incluye_impuesto: i.incl >= 0 && f[i.incl] !== '' ? /^(si|sí|s|1|true|yes)$/i.test(f[i.incl].trim()) : null,
+      precio: aCentavos(f[i.precio]), costo: i.costo >= 0 ? aCentavos(f[i.costo]) || 0 : 0,
+      stock: i.stock >= 0 && String(f[i.stock] ?? '').trim() !== '' ? Number(f[i.stock]) || 0 : null,
+      codigo: i.codigo >= 0 ? (f[i.codigo] || '').trim() : '', sku: i.sku >= 0 ? (f[i.sku] || '').trim() : '',
+      incluye_impuesto: i.incl >= 0 && (f[i.incl] || '').trim() !== '' ? /^(si|sí|s|1|true|yes)$/i.test(f[i.incl].trim()) : null,
     })).filter((x) => x.nombre && x.precio != null && x.precio >= 0);
     const descartadas = tabla.length - filas.length;
+    // Lo que ya está en el catálogo (misma clave, o mismo nombre, detalle y precio) no se vuelve a crear.
+    const claves = new Set(estado.productos.map((p) => String(p.sku || '').toLowerCase()));
+    const huella = (x) => `${normalizar(x.nombre)}|${normalizar(x.detalle || '')}|${x.precio}`;
+    const existentes = new Set(estado.productos.map(huella));
+    const yaEsta = (x) => (x.sku && claves.has(x.sku.toLowerCase())) || existentes.has(huella(x));
+    const repetidas = filas.filter(yaEsta).length;
+    filas = filas.filter((x) => !yaEsta(x));
+    const conClave = filas.some((x) => x.sku);
+    const sinImpuesto = filas.some((x) => x.incluye_impuesto == null);
+    const sinStock = filas.filter((x) => x.stock == null).length;
+    const imp = estado.config.impuesto_nombre;
+    incluyeDefecto = !!estado.config.precios_incluyen_impuesto;
+    const notas = [
+      descartadas ? `${descartadas} renglón${descartadas === 1 ? '' : 'es'} sin nombre o precio se omitirá${descartadas === 1 ? '' : 'n'}` : '',
+      repetidas ? `${repetidas} ya ${repetidas === 1 ? 'está' : 'están'} en el catálogo y no se repetirá${repetidas === 1 ? '' : 'n'}` : '',
+      sinStock ? `${sinStock === filas.length ? 'todos entran' : `${sinStock} entran`} sin control de existencias` : '',
+    ].filter(Boolean);
     montar(vistaEl, html`
-      <p class="fuerte mb-2">${filas.length} producto${filas.length === 1 ? '' : 's'} listo${filas.length === 1 ? '' : 's'} para importar${descartadas ? html` <span class="texto-3 chico">(${descartadas} renglón${descartadas === 1 ? '' : 'es'} sin nombre o precio se omitirá${descartadas === 1 ? '' : 'n'})</span>` : ''}</p>
+      <p class="fuerte mb-2">${filas.length} producto${filas.length === 1 ? '' : 's'} listo${filas.length === 1 ? '' : 's'} para importar${notas.length ? html` <span class="texto-3 chico">(${notas.join(' · ')})</span>` : ''}</p>
+      ${sinImpuesto && filas.length ? html`<div class="campo mb-2"><label>¿Los precios del archivo ya incluyen ${imp}?</label>
+        <div class="segmento segmento-bloque" data-incluye>
+          <button type="button" data-v="no" class="${incluyeDefecto ? '' : 'activo'}">No, el ${imp} se suma al cobrar</button>
+          <button type="button" data-v="si" class="${incluyeDefecto ? 'activo' : ''}">Sí, ya lo incluyen</button>
+        </div><span class="ayuda" data-ejemplo></span></div>` : ''}
       <div class="tabla-caja" style="max-height:260px;border:1px solid var(--linea)"><table class="tabla tabla-compacta">
-        <thead><tr><th>Nombre</th><th>Detalle</th><th>Categoría</th><th class="der">Precio</th><th class="der">Costo</th><th class="der">Exist.</th></tr></thead>
-        <tbody>${filas.slice(0, 50).map((x) => html`<tr><td>${x.nombre}</td><td>${x.detalle}</td><td>${x.categoria}</td><td class="der num">${dinero(x.precio)}</td><td class="der num">${dinero(x.costo)}</td><td class="der num">${x.stock}</td></tr>`)}</tbody>
-      </table></div>`);
+        <thead><tr>${conClave ? html`<th>Clave</th>` : ''}<th>Nombre</th><th>Detalle</th><th>Categoría</th><th class="der">Precio</th><th class="der">Costo</th><th class="der">Exist.</th></tr></thead>
+        <tbody>${filas.slice(0, 50).map((x) => html`<tr>${conClave ? html`<td class="texto-3 nowrap">${x.sku || 'nueva'}</td>` : ''}<td>${x.nombre}</td><td>${x.detalle}</td><td>${x.categoria}</td><td class="der num">${dinero(x.precio)}</td><td class="der num">${x.costo ? dinero(x.costo) : '—'}</td><td class="der num">${x.stock ?? '—'}</td></tr>`)}</tbody>
+      </table></div>
+      ${filas.length > 50 ? html`<p class="texto-3 chico mt-2">Se muestran los primeros 50 de ${filas.length}.</p>` : ''}`);
+    const ejemplo = () => {
+      const el = vistaEl.querySelector('[data-ejemplo]'); const x = filas.find((f) => f.incluye_impuesto == null && f.precio > 0);
+      if (!el || !x) return;
+      const cobra = incluyeDefecto ? x.precio : Math.round(x.precio * (1 + tasaBp() / 10000));
+      el.textContent = `Ejemplo: "${x.nombre}" de ${dinero(x.precio)} → el cliente paga ${dinero(cobra)}.`;
+    };
+    ejemplo();
+    vistaEl.querySelector('[data-incluye]')?.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-v]'); if (!b) return;
+      incluyeDefecto = b.dataset.v === 'si';
+      vistaEl.querySelectorAll('[data-incluye] button').forEach((x) => x.classList.toggle('activo', x === b));
+      ejemplo();
+    });
     m.el.querySelector('[data-ok]').disabled = !filas.length;
   });
   m.el.querySelector('[data-ok]').addEventListener('click', (e) => conCarga(e.currentTarget, async () => {
-    const n = await importarProductos(filas);
+    const n = await importarProductos(filas.map((x) => ({ ...x, incluye_impuesto: x.incluye_impuesto ?? incluyeDefecto })));
     aviso(`${n} producto${n === 1 ? '' : 's'} importado${n === 1 ? '' : 's'}`); m.cerrar();
   }));
 }
