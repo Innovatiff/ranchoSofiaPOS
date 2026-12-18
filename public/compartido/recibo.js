@@ -8,7 +8,14 @@ export function imprimir(contenido) {
   let area = document.getElementById('impresion');
   if (!area) { area = document.createElement('div'); area.id = 'impresion'; document.body.appendChild(area); }
   area.innerHTML = String(contenido);
-  const limpiar = () => { area.innerHTML = ''; window.removeEventListener('afterprint', limpiar); };
+  // Recibos y cortes van en papel angosto: márgenes de página mínimos para aprovecharlo.
+  let pagina = null;
+  if (area.querySelector('.recibo')) {
+    pagina = document.createElement('style');
+    pagina.textContent = '@media print { @page { margin: 3mm; } }';
+    document.head.appendChild(pagina);
+  }
+  const limpiar = () => { area.innerHTML = ''; pagina?.remove(); window.removeEventListener('afterprint', limpiar); };
   window.addEventListener('afterprint', limpiar);
   setTimeout(() => window.print(), 60);
 }
@@ -28,7 +35,7 @@ export function htmlRecibo(v) {
       ${c.telefono ? html`<div class="cen">Tel. ${c.telefono}</div>` : ''}
       ${c.num_fiscal ? html`<div class="cen peq">${nombreImp} # ${c.num_fiscal}</div>` : ''}
       <div class="sep"></div>
-      <table>
+      <table class="enc">
         <tr><td>${esDev ? 'DEVOLUCIÓN' : 'Recibo'} <strong>${v.folio}</strong></td><td class="d">${fechaHora(v.fecha, zona())}</td></tr>
         <tr><td>${v.caja_nombre || ''}</td><td class="d">Atendió: ${v.empleado_nombre || ''}</td></tr>
         ${esDev && v.venta_origen_folio ? html`<tr><td colspan="2">De la venta ${v.venta_origen_folio}</td></tr>` : ''}
@@ -76,7 +83,7 @@ export function htmlCorte(turno, r) {
       <h1>${c.nombre}</h1>
       <div class="cen"><strong>CORTE DE CAJA</strong> · ${turno.caja_nombre}</div>
       <div class="sep"></div>
-      <table>
+      <table class="enc">
         ${fila('Apertura', fechaHora(turno.abierto, zona()))}
         ${fila('Abrió', turno.abierto_por?.nombre || '')}
         ${cerrado ? fila('Cierre', fechaHora(turno.cerrado, zona())) : ''}
